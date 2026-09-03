@@ -8,7 +8,9 @@ This wiki carries the **explanatory** material: worked sequences, the reasoning
 behind a default, and the things that are true about a build but do not fit in a
 flag description.
 
-The **reference** lives in the repository and stays there:
+**The authoritative reference is the copy in your own checkout, not this wiki.**
+Nothing here defines a flag, a default, a host requirement, or an install step —
+those are only correct relative to a commit, so they live where commits are:
 
 - [`Documentation/usage.md`](https://github.com/crippledgeek/mediaforge/blob/develop/Documentation/usage.md) — every flag, every accepted value
 - [`Documentation/install.md`](https://github.com/crippledgeek/mediaforge/blob/develop/Documentation/install.md) — prefixes, and which one to choose
@@ -16,11 +18,23 @@ The **reference** lives in the repository and stays there:
 - [`BUILDING.md`](https://github.com/crippledgeek/mediaforge/blob/develop/BUILDING.md) — static builds per distribution, stamps, logs
 - [`CONTRIBUTING.md`](https://github.com/crippledgeek/mediaforge/blob/develop/CONTRIBUTING.md) — writing a recipe
 
-That split is deliberate. The flag reference is checked on every push by a gate
-that reads the in-tree files, and it is readable in an offline checkout at the
-version you actually have. A wiki is a separate repository with no gate and no
-version — so it may grow freely, but it never becomes the place a flag is
-defined. Pages here link to `usage.md` rather than restating it.
+Those links show the tip of `develop`. **If you are on a tagged release, read the
+files in your checkout instead** — `Documentation/usage.md` beside the
+`mediaforge.sh` that will actually parse your flags. The whole reason the
+reference is in-tree is that it is version-matched, and a link to a moving branch
+gives that away.
+
+That split is deliberate, and it is not a preference. A wiki is a separate
+repository: it is not tagged with a release, it is not present when you clone, no
+pull request reviews an edit to it, and no gate can read it offline. Two of this
+project's tests grep the in-tree docs on every push — one asserts that every flag
+the parser accepts is documented, the other that a specific behavioural default is
+stated — so the reference is checked, and a copy here would not be. It is also the
+shape upstream uses: FFmpeg keeps its option reference in-tree and regenerated,
+and puts its encode guides on a separate wiki.
+
+So this wiki may grow freely, and it never becomes the place a flag is defined.
+Pages here link to `usage.md` rather than restating it.
 
 ## Pages
 
