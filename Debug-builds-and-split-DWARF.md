@@ -65,6 +65,23 @@ libavcodec sources with this tree's own configured FFmpeg `CFLAGS` (gcc 16.2.1),
 23 of the largest objects: 12896 KiB → 4332 KiB at `-O0 -g3` (3.0x), and
 8796 KiB → 2484 KiB at `-O2 -g3` (3.5x). `symbols` benefits as much as `full`.
 
+The clearest way to see what the split is worth is to turn it off. lame built
+four ways with the exact flags each level composes (2026-09-03):
+
+| Build | `libmp3lame.a` | vs a normal build |
+|---|---:|---:|
+| normal, no `--debug` | 0.49 MiB | 1.00x |
+| `--debug=symbols` | 1.06 MiB | 2.16x |
+| `--debug=balanced` | 0.97 MiB | 1.99x |
+| `--debug=full` | 0.84 MiB | 1.72x |
+| `--debug=full`, `-gsplit-dwarf` removed | 5.39 MiB | **11.01x** |
+
+Two things there are the opposite of what people expect. **`full` is the
+smallest of the three levels**, because `-O0` emits smaller code than `-O2` and,
+past the split, the `-O` choice moves the archive more than the debug info does.
+And the archive is small only because the debug info is elsewhere — 30 `.dwo`
+files totalling 1.6 MiB, for this one small library.
+
 ## The failure mode, and it is quiet
 
 A debugger that cannot find the `.dwo` files **does not degrade gracefully**.
