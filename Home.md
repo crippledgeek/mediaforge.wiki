@@ -47,6 +47,10 @@ Pages here link to `usage.md` rather than restating it.
 - **[Debug builds and split DWARF](Debug-builds-and-split-DWARF)** — what
   `--debug` actually produces, why the installed prefix is no longer
   self-contained, and the quiet way to lose your debug information.
+- **[Troubleshooting a failed build](Troubleshooting-a-failed-build)** — read the
+  log that is still on disk, retry one recipe, and the failures that do not look
+  like failures: a skipped outdated recipe, a mixed-level refusal, and a debugger
+  that stops resolving source while the binary keeps running.
 
 ## Quick start
 
